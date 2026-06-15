@@ -14,7 +14,7 @@ I take products from idea to production and stay with them through real-world de
 
 ### 1. Data Catalog Platform
 
-**Scope:** Sole frontend engineer. No designer on the team. Worked directly with the CEO to define requirements and iterated through mockups and feedback before implementation.
+**Scope:** Sole frontend engineer. No designer initially — worked directly with the CEO to define requirements and sourced design inspiration independently. When a designer joined later, collaborated to implement the design system.
 
 A platform that maps all data sources in an organization and gives users a way to search, explore, and edit metadata with interactive graph visualization.
 
