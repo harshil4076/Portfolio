@@ -1,0 +1,82 @@
+# Data Catalog Platform
+
+> A platform that maps all data sources in an organization and gives users a way to search, explore, and edit metadata through interactive graph visualization.
+
+## Overview
+
+The Data Catalog was built to solve a fundamental problem in enterprise data management: teams had no unified way to discover what data existed, understand how data sources related to each other, or trace lineage across the organization.
+
+I designed and built this platform from scratch, working directly with the CEO to define requirements and iterating through multiple rounds of mockups and feedback before implementation.
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────┐
+│                   React Frontend                     │
+│  ┌─────────────┐  ┌──────────────┐  ┌────────────┐ │
+│  │  Cytoscape   │  │  Node Forms  │  │  Search &  │ │
+│  │  Canvas      │  │  & Property  │  │  Explore   │ │
+│  │  (Graph Viz) │  │  Editor      │  │  Views     │ │
+│  └──────┬───────┘  └──────┬───────┘  └─────┬──────┘ │
+│         └─────────────────┼────────────────┘        │
+│                           │                          │
+│                    Apollo Client                      │
+│                    (State & Cache)                    │
+└───────────────────────────┬──────────────────────────┘
+                            │ GraphQL
+┌───────────────────────────┼──────────────────────────┐
+│                    Apollo Server                      │
+│                    (GraphQL API)                      │
+│              Resolvers · Directives                   │
+└───────────────────────────┬──────────────────────────┘
+                            │ Cypher Queries
+┌───────────────────────────┼──────────────────────────┐
+│                     Neo4j Database                    │
+│           Nodes · Relationships · Properties          │
+│              Data Sources · Lineage Graph              │
+└──────────────────────────────────────────────────────┘
+```
+
+## Key Technical Challenges
+
+### 1. Graph Visualization with Cytoscape.js
+
+The core interaction model required users to create data source nodes on a canvas, add properties, and draw relationships between them. I chose Cytoscape.js for this because it handles large graph layouts efficiently and provides built-in support for pan, zoom, and event handling.
+
+The main challenge was keeping the canvas in sync with form submissions. Cytoscape expects its input data as an array of elements, and this array needed to update reactively after each submission. I used `useEffect` to watch for state changes and transform the data into Cytoscape's expected format.
+
+```javascript
+// Simplified pattern for syncing form data with Cytoscape
+useEffect(() => {
+  if (cy && elements.length > 0) {
+    cy.json({ elements: formatForCytoscape(elements) });
+    cy.layout({ name: 'cose' }).run();
+  }
+}, [elements]);
+```
+
+I also implemented custom background styling, node event handlers (click, hover, drag), and zoom controls to make the canvas feel intuitive for non-technical users.
+
+### 2. Graph Data Modeling in Neo4j
+
+The domain is inherently a graph problem — data sources have relationships to other data sources, and users need to traverse those relationships to understand lineage. Neo4j's Cypher query language made it straightforward to model this:
+
+- **Nodes** represent data sources (databases, tables, APIs, files)
+- **Relationships** represent data flow, dependency, or ownership
+- **Properties** store metadata (schema, owner, description, tags)
+
+Graph traversal queries like "show me all downstream consumers of this data source" are single Cypher queries rather than complex multi-join SQL.
+
+### 3. Iterative Design Process
+
+This project taught me the importance of iterative development. I started with requirements documentation, created mockups, received feedback on missing functionalities, worked with a designer on theming, and then implemented components one by one. The final product went through multiple iterations before it matched what was actually needed.
+
+## What I Learned
+
+- Canvas-based UIs require careful state management — you're essentially syncing two different representations of the same data (React state and Cytoscape's internal model)
+- Graph databases are a natural fit for data catalog use cases, but require thinking about data modeling differently than relational databases
+- It takes a couple of iterations to build the thing you wanted, and that's okay
+
+## Stack
+
+React · TypeScript · GraphQL · Apollo Client · Apollo Server · Neo4j · Cytoscape.js · Node.js · Material-UI
