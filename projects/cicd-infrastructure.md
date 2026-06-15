@@ -80,3 +80,34 @@ During multi-cloud deployment testing, I discovered critical bugs in the interna
 ## Stack
 
 Docker · Kubernetes · Helm · GitHub Actions · AWS · Azure · GCP · GitHub Container Registry
+
+---
+
+## Stories
+
+### CNDI Docs with Docusaurus
+Writing the developer-facing documentation site for the CNDI CLI — installation, usage, templates, and configuration reference.
+
+### DPR and CNDI Landing Page
+Building the marketing-facing landing pages for the Polyseam platform including product positioning and waitlist signups.
+
+### Kubernetes on VMware vSphere
+Testing a full K8s and Airflow deployment on VMware vSphere using a local Hyper-V setup before committing to cloud providers.
+
+### MicroK8s to Managed Kubernetes
+The decision to abandon self-managed MicroK8s for EKS, AKS, and GKE — what the cost model revealed and what changed.
+
+### CNDI 2.0 Deno and Terraform
+The major rewrite of the deployment CLI using Deno for the runtime and Terraform for infrastructure provisioning.
+
+### Helm Templates for Five Services
+Building deployment templates for Neo4j, MongoDB, MSSQL, NVIDIA GPU Operator, and Apache Superset.
+
+### SSH TLS and GitOps with ArgoCD
+Learning production infrastructure patterns: SSH key management, Let's Encrypt certificates, ArgoCD, and GitOps deployment workflows.
+
+### Data Engineering POC
+A pipeline reading from SQL Server via DuckDB, transforming with dbt, and landing results in Azure Data Lake Storage.
+
+### Power Platform DevOps Pipeline
+Building a GitHub Actions CI/CD pipeline for a Power Platform project that normally lives entirely outside source control.

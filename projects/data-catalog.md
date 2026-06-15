@@ -80,3 +80,58 @@ This project taught me the importance of iterative development. I started with r
 ## Stack
 
 React · TypeScript · GraphQL · Apollo Client · Apollo Server · Neo4j · Cytoscape.js · Node.js · Material-UI
+
+---
+
+## Stories
+
+### Building the First Dashboard
+Turned the CEO's verbal vision into a working React dashboard with no designer, no mockups — gathered design inspiration from open-source repos and templates and built from there.
+
+### Drag and Drop Preferences
+Built one of the first complex interactive components in the app: a drag-and-drop interface for customizing user preferences.
+
+### Business Glossary and Mentoring Interns
+Built the core Business Glossary module while guiding interns through code reviews, paired sessions, and their first production contributions.
+
+### Lineage View with Cytoscape
+Visualized data flow as a directed graph of sources, transformations, and destinations using Cytoscape.js.
+
+### CRUD on the Graph Canvas
+Built full create, edit, and delete operations directly on the Cytoscape graph canvas with forms synced to canvas state.
+
+### ReGraph to Cytoscape Migration
+Led the research and migration from a $20K/year proprietary library to an open-source replacement without losing functionality.
+
+### GraphQL Schema Design with Neo4j Library
+Designed and iterated the GraphQL schema using the Neo4j GraphQL library as product requirements evolved.
+
+### Apollo Server Backend Setup
+Set up the full GraphQL service layer: Apollo Server, type definitions, resolvers, and custom business logic including Airflow DAG creation.
+
+### Seeding the Database
+Created seed scripts to populate Neo4j with realistic nodes, relationships, and properties for development and demos.
+
+### Authentication System Design
+Designed the platform's auth system and updated the GraphQL type definitions to support auth-related types and roles.
+
+### Shared Components and Storybook
+Established a shared React component library with Storybook documentation and a standard for how components are built and documented.
+
+### Engineering Standards
+Set the team's form validation patterns, theming system, testing standards, and PR review process from scratch.
+
+### State Management with React Context
+Implemented centralized state management using React Context to share state across multiple views and components.
+
+### Profiling View and Scheduled Jobs
+Built the data profiling UI and added the ability to schedule automated profiling jobs against connected data sources.
+
+### Open Source Catalog Research
+Researched Apache Atlas, DataHub, Amundsen, and others to map the competitive landscape and inform architecture decisions.
+
+### Gamification Proof of Concept
+Prototyped points, badges, and leaderboard mechanics to incentivize teams to keep data documentation complete and up to date.
+
+### Project Put on Hold
+The project was paused; what I built, what carried forward to the next product, and what I learned from the experience.

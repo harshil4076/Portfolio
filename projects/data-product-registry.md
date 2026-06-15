@@ -119,3 +119,64 @@ A production issue caused views to crash intermittently even when users appeared
 ## Stack
 
 React · Remix · TypeScript · GraphQL · Apollo Server · Apollo Client · Neo4j · Auth0 · JWT · AWS SES · Tailwind CSS · Jest · React Testing Library
+
+---
+
+## Stories
+
+### Pivot to Data Product Registry
+How the team transitioned from the paused Data Catalog to building a Data Mesh-based product registry from scratch.
+
+### Tech Stack Decisions
+Why Remix, GraphQL Yoga, and Neo4j — the evaluation process and tradeoffs behind every major stack choice on DPR.
+
+### GraphQL Schema Design
+Designing the type definitions and resolvers that modeled data products, organizations, users, and their relationships.
+
+### Data Product CRUD
+The full workflow for creating, versioning, and publishing data products so other teams can discover and consume them.
+
+### Auto Registration via API
+How deployed data products register themselves in DPR automatically using API keys — no manual entry required.
+
+### Multi Tenant Auth with Auth0
+OIDC-based auth with org-level isolation, email invitations, role-based access control, and atomic transactions across Auth0 and Neo4j.
+
+### Remix Frontend from Scratch
+Building 20+ routes and 50+ components in Remix with server-side rendering, file-based routing, and session management.
+
+### Design System and Theming
+The Tailwind-based shared component library and theming tokens that powered 70% of new feature development.
+
+### Graph Visualization for DPR
+Cytoscape-based views for searching, exploring, and tracing lineage between data products.
+
+### Containerizing Web and API
+Writing Dockerfiles and publishing separate images for the Remix web service and GraphQL API to GitHub Packages.
+
+### Helm Chart and Kubernetes
+The Helm chart that deployed the full DPR stack as a production Kubernetes cluster with per-environment values files.
+
+### CNDI Multi Cloud Templates
+One-command deployment templates for AWS, GCP, and Azure using the CNDI CLI tool.
+
+### GitHub Actions CI CD
+Automated pipeline that builds Docker images, publishes packages, and releases new chart versions on every merge to main.
+
+### Open Sourcing DPR
+Publishing DPR publicly with Discord community, self-hosting docs, and a SaaS waitlist.
+
+### User Interviews and ICP
+Discovery calls and customer research that shaped the product roadmap and defined the ideal customer profile.
+
+### Data Product Templates
+CNDI templates that let customers deploy their own data products as Kubernetes clusters that auto-register in DPR.
+
+### Marketing Landing Pages
+Building the product landing pages and contributing to positioning and messaging for the Polyseam platform.
+
+### Technical Videos
+Recording demos and architecture walkthroughs for the open-source community and potential customers.
+
+### Technical Tradeoff Discussions
+Participating in architecture and roadmap decisions directly with the CEO and CTO throughout the product's development.
