@@ -2,7 +2,7 @@
 
 **Full-Stack Product Engineer** · Toronto, ON
 
-I build and ship products from zero to production and stay with them through real-world deployment. My work spans data platforms, customer-facing SaaS applications, enterprise integrations, and interactive data visualization. I care about building things that solve real problems for real users and hold up as they scale.
+I take products from idea to production and stay with them through real-world deployment. At Polyseam I built two data platforms from zero, led a $20K/year library migration, designed a multi-tenant auth system, and shipped 44 open-source releases across AWS, GCP, and Azure. I work across the full stack — including the user research, architecture decisions, and engineering standards most developers don't touch.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-techhp-0A66C2?style=flat&logo=linkedin)](https://linkedin.com/in/techhp)
 [![GitHub](https://img.shields.io/badge/GitHub-harshil4076-181717?style=flat&logo=github)](https://github.com/harshil4076)
@@ -14,21 +14,24 @@ I build and ship products from zero to production and stay with them through rea
 
 ### 1. Data Catalog Platform
 
+**Scope:** Sole frontend engineer. No designer on the team. Worked directly with the CEO to define requirements and iterated through mockups and feedback before implementation.
+
 A platform that maps all data sources in an organization and gives users a way to search, explore, and edit metadata with interactive graph visualization.
 
 **Problem:** Enterprise teams had no unified way to discover what data existed across the organization, understand relationships between data sources, or trace data lineage.
 
-**What I built:**
-- Graph-based data architecture using Neo4j to model data source nodes, properties, and relationships
-- Interactive canvas visualization using Cytoscape.js where users create nodes, map relationships, and explore data lineage with pan/zoom, custom styling, and event handling
-- GraphQL API layer with Apollo Server for querying and mutating the data graph
-- Forms and workflows for adding properties and relationships to nodes, persisted via Apollo Client and GraphQL mutations
-- Replaced a paid visualization library, saving ~$20,000/year
+**What I owned:**
+- Full frontend from scratch — requirements to production with no designer, no mockups
+- Led the migration from a paid graph visualization library to Cytoscape.js, eliminating $20K/year in licensing cost
+- Designed the GraphQL schema using the Neo4j GraphQL library and iterated it as requirements evolved
+- Set the team's engineering standards: shared component library, Storybook, form validation, theming, testing patterns, and PR review process
+- Mentored interns through code reviews, paired sessions, and their first production contributions
+- Built the full GraphQL backend: Apollo Server, type definitions, custom resolvers, and business logic
 
-**Technical decisions:**
-- Chose Neo4j over relational databases because the core domain is relationships between data sources — graph queries (traversals, shortest path, pattern matching) are orders of magnitude faster than SQL joins for this use case
-- Used `useEffect` to transform input arrays for the Cytoscape canvas element after each form submission, keeping the visualization in sync with the data layer
-- Built the UI iteratively based on CEO feedback — started with requirements docs, created mockups, incorporated design feedback, then implemented component by component
+**Key decisions:**
+- Chose Neo4j over relational databases because the core domain is relationships — graph traversals are orders of magnitude faster than SQL joins for data lineage queries
+- Migrated from ReGraph to Cytoscape.js after evaluating open-source alternatives — same functionality, no licensing cost, active community
+- Used React Context over Redux to avoid boilerplate overhead on a product that might pivot; straightforward to replace if requirements changed
 
 **Stack:** React · TypeScript · GraphQL · Apollo Client · Neo4j · Cytoscape.js · Node.js · Material-UI
 
@@ -57,24 +60,24 @@ A platform that maps all data sources in an organization and gives users a way t
 
 ### 2. Data Product Registry
 
-A multi-tenant SaaS application for managing Data Product Lifecycle across enterprise data teams, with secure authentication, role-based access control, and automated onboarding.
+**Scope:** Full-stack ownership across API, frontend, auth, CI/CD, and cloud infrastructure. 44 releases shipped. Published as open source.
+
+A multi-tenant SaaS application for managing Data Product Lifecycle across enterprise data teams, with secure authentication, role-based access control, and automated user onboarding.
 
 **Problem:** Data teams lacked a centralized platform to create, version, govern, and manage data products. There was no standardized lifecycle management and no secure multi-tenant access control.
 
-**What I built:**
-- Full-stack SaaS application with 50+ reusable components across 20+ routes
-- Multi-tenant authentication system using Auth0 (OIDC) with JWT and custom GraphQL directives for role-based access control
-- Organization-based user onboarding flow: admin creates org → invites users via email (AWS SES) → users complete registration via link → JWT session management with protected routes
-- Atomic transactions across Auth0 and Neo4j using try-catch rollback patterns to prevent data duplication
-- Shared component library (design system) with consistent props APIs, theming tokens, and documentation — used in 70% of new feature development
-- GraphQL API with TypeScript generics for type-safe hooks that catch data contract mismatches at compile time
-- Graph visualization for data search, exploration, and lineage views
+**What I owned:**
+- Full-stack SaaS application — 50+ reusable components across 20+ routes
+- Designed the multi-tenant auth architecture: Auth0 (OIDC) → email invitations via AWS SES → JWT session management → protected routes → role-based access via custom GraphQL directives
+- Implemented atomic transactions across Auth0 and Neo4j with try-catch rollback to prevent orphaned records
+- Built and maintained the shared component library used in 70% of new feature development
+- Conducted user interviews and discovery calls that shaped the product roadmap and ideal customer profile
+- Participated in architecture and roadmap decisions directly with the CEO and CTO
 
-**Technical decisions:**
-- Chose a multi-tenant architecture where users belong to an organization after discovery calls revealed that enterprise customers need org-level isolation with admin-controlled access
-- Implemented atomic write operations across Auth0 and Neo4j — if either write fails, the other is reverted. This prevents orphaned records (user exists in Auth0 but not in the database, or vice versa)
-- Used Remix for the frontend with server-side session management and protected route guards that redirect unauthenticated users to the login page
-- Built the auth system to be extensible — designed it so organizations could later integrate their own Active Directory for bulk user invitations
+**Key decisions:**
+- Chose Remix over Next.js for server-side session management — keeping auth logic server-side made route protection simpler and more secure
+- Chose multi-tenant org-level isolation after discovery calls revealed enterprise customers need admin-controlled access, not just individual accounts
+- Built the auth system extensible from the start — designed so organizations could later integrate Active Directory for bulk user onboarding
 
 **Stack:** React · Remix · TypeScript · GraphQL · Apollo Server · Apollo Client · Neo4j · Auth0 · JWT · AWS SES · Tailwind CSS
 
@@ -105,6 +108,8 @@ A multi-tenant SaaS application for managing Data Product Lifecycle across enter
 
 ### 3. Inspection Application
 
+**Scope:** Full-stack developer on a live production application used daily by a municipal public works team.
+
 A production application used by the municipal public works team for field inspections, with interactive mapping and full-stack architecture.
 
 **Problem:** The public works team relied on manual, paper-based processes for field inspections with no centralized digital system for data capture, mapping, or reporting.
@@ -124,6 +129,8 @@ A production application used by the municipal public works team for field inspe
 
 ### 4. Enterprise Integration Services
 
+**Scope:** Sole developer on integrations connecting the municipal ERP with multiple operational systems across departments.
+
 Integration services connecting the municipal ERP with multiple operational systems, automating data flows across departments.
 
 **Problem:** Departments were manually reconciling data between the ERP and operational systems like CRM and Parking Enforcement, leading to errors, delays, and duplicated effort.
@@ -141,22 +148,23 @@ Integration services connecting the municipal ERP with multiple operational syst
 
 ### 5. CI/CD & Cloud Infrastructure
 
+**Scope:** Designed and built the pipeline from scratch. Went from manual deployments to shipping daily across three cloud providers.
+
 Containerization and deployment infrastructure for the Polyseam platform, enabling daily production deployments across multiple cloud providers.
 
 **Problem:** The team had no automated deployment pipeline. Shipping changes to test and production required manual intervention, slowing down iteration speed and introducing human error.
 
-**What I built:**
+**What I owned:**
 - Dockerfiles for containerizing frontend and backend services
 - GitHub Actions workflows triggered on PR merge: build Docker image → push to GitHub Container Registry → release Helm chart version
 - Helm charts with templated values files for test and production Kubernetes environments
-- Multi-cloud deployment across AWS, Azure, and GCP using an internal CLI tool
-- Discovered and fixed critical bugs in the internal CLI tool during multi-cloud deployment testing
-- Extensive deployment documentation and inline code comments
+- Multi-cloud deployment across AWS, Azure, and GCP
+- Discovered and fixed critical bugs in the internal CLI tool during multi-cloud testing
+- Wrote documentation so any new team member could understand and run the full pipeline from scratch
 
-**Technical decisions:**
-- Chose GitHub Actions over Jenkins/CircleCI for CI/CD because the codebase was already on GitHub and Actions provided native container registry integration with minimal configuration
-- Created separate Helm values files for test and production environments rather than using environment variables, making deployments declarative and auditable
-- Documented everything extensively — the goal was that any developer joining the team could understand the full deployment pipeline from the docs alone
+**Key decisions:**
+- Chose GitHub Actions over Jenkins or CircleCI — native container registry integration, zero extra tooling to maintain, already on GitHub
+- Used separate Helm values files per environment rather than environment variables — declarative, auditable, reviewable in PRs
 
 **Stack:** Docker · Kubernetes · Helm · GitHub Actions · AWS · Azure · GCP
 
@@ -192,10 +200,10 @@ Visualization   Cytoscape.js · Power BI · Canvas APIs
 
 ## How I Work
 
-- **Zero to production:** I've built multiple products from scratch and shipped them to real users. I don't just write code — I own the full lifecycle from requirements through deployment and production support.
-- **Technical problem solver:** I find solutions even when I don't know the answer upfront. Whether that's reading docs, digging through Stack Overflow, reaching out to communities on Slack/Discord, or opening GitHub issues.
-- **Iterative builder:** I've learned that it takes a couple of iterations to build the thing you actually want, and that's okay. I start with an MVP, get feedback, and refine.
-- **Knowledge sharer:** I've mentored 10+ engineers and led 10+ knowledge-sharing sessions. I believe teams get better when everyone teaches and learns.
+- **Full ownership, not just tickets:** I've taken two products from zero to production — including the architecture decisions, team standards, and customer conversations most developers don't own. At Polyseam I was the frontend lead, backend contributor, infra builder, and sometimes the person doing the user interview.
+- **Ship to learn:** At a pre-revenue startup, the goal is getting the product in front of users fast enough to learn something real. I make pragmatic choices that move fast — and keep them easy to revisit once there's real feedback to optimize against.
+- **Decisions I can explain:** I can tell you why I chose Neo4j over Postgres, Remix over Next.js, or Context over Redux — not because I followed a trend, but because each one was the right tradeoff for the specific constraints at the time.
+- **Multiply the team:** I've mentored 10+ engineers and led 10+ knowledge-sharing sessions. I've set PR standards, testing patterns, and component libraries that reduced bugs and accelerated feature development across the team. I'm not just productive — I make the people around me more productive.
 
 ---
 
